@@ -1,0 +1,5 @@
+{
+	"random-teleport.success": "Przeniesiono na %s, %s, %s",
+	"random-teleport.failed": "Nie znaleziono bezpiecznego miejsca, spróbuj /rtp jeszcze raz",
+	"random-teleport.ceiling": "/rtp działa tylko pod otwartym niebem, nie w Netherze"
+}

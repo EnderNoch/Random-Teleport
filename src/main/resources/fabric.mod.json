@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "random-teleport",
+	"version": "${version}",
+	"name": "Random Teleport",
+	"description": "Adds /rtp: the player who types it is teleported to a random safe spot on the surface, 500 to 5000 blocks from spawn. Any player can use it, no operator rights or cheats needed.",
+	"authors": [
+		"EnderNoch"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"mixins": [
+		"random-teleport.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25"
+	},
+	"icon": "assets/random-teleport/icon.png",
+	"contact": {
+		"homepage": "https://github.com/EnderNoch/Random-Teleport",
+		"sources": "https://github.com/EnderNoch/Random-Teleport",
+		"issues": "https://github.com/EnderNoch/Random-Teleport/issues"
+	}
+}
