@@ -1,5 +1,0 @@
-{
-	"random-teleport.success": "Teleported to %s, %s, %s",
-	"random-teleport.failed": "No safe spot found, try /rtp again",
-	"random-teleport.ceiling": "/rtp only works where there is open sky, not in the Nether"
-}

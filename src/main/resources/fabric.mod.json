@@ -3,7 +3,7 @@
 	"id": "random-teleport",
 	"version": "${version}",
 	"name": "Random Teleport",
-	"description": "Adds /rtp: the player who types it is teleported to a random safe spot on the surface, 500 to 5000 blocks from spawn. Any player can use it, no operator rights or cheats needed.",
+	"description": "Adds /rtp: the player who types it is teleported to a random safe spot on the surface, 500 to 5000 blocks from spawn. Needs operator rights (or cheats in single player) like /tp, unless the server lets every player use it with /rtp allplayers true (saved in server.properties).",
 	"authors": [
 		"EnderNoch"
 	],

@@ -3,7 +3,10 @@
 	"package": "pl.endernoch.randomteleport.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"CommandsMixin"
+		"CommandsMixin",
+		"DedicatedServerAccessor",
+		"SettingsAccessor",
+		"PlayerListMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
