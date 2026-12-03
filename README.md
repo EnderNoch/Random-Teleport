@@ -80,6 +80,8 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 ## Po polsku
 
+*[In English above.](#user-content-random-teleport)*
+
 Mały mod Fabric do Minecrafta 26.3, który dodaje jedną komendę, `/rtp`. Gracz, który ją wpisze,
 zostaje przeniesiony w losowe miejsce na powierzchni, od 500 do 5000 bloków od spawnu świata, żeby
 zacząć gdzieś od nowa albo uciec z zatłoczonej okolicy. Tak jak `/tp` i przełącznik trybu gry
