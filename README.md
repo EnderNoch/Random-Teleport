@@ -4,9 +4,9 @@ A small Fabric mod for Minecraft 26.3 that adds one command, `/rtp`. The player 
 teleported to a random spot on the surface, 500 to 5000 blocks from the world spawn, so you can
 start somewhere new or get away from a crowded area. Like `/tp` and the F3 + F4 game mode
 switcher, it needs operator rights — or cheats turned on in single player — unless the server
-lets every player use it (see [Who can use it](#who-can-use-it)).
+lets every player use it (see [Who can use it](#user-content-who-can-use-it)).
 
-*[Po polsku niżej.](#po-polsku)*
+*[Po polsku niżej.](#user-content-po-polsku)*
 
 <p><img src="src/main/resources/assets/random-teleport/icon.png" width="160" alt="Random Teleport icon"></p>
 
@@ -84,11 +84,11 @@ Mały mod Fabric do Minecrafta 26.3, który dodaje jedną komendę, `/rtp`. Grac
 zostaje przeniesiony w losowe miejsce na powierzchni, od 500 do 5000 bloków od spawnu świata, żeby
 zacząć gdzieś od nowa albo uciec z zatłoczonej okolicy. Tak jak `/tp` i przełącznik trybu gry
 F3 + F4 wymaga uprawnień operatora (albo włączonych kodów w grze jednoosobowej), chyba że serwer
-pozwoli używać jej wszystkim graczom (zobacz [Kto może jej używać](#kto-może-jej-używać)).
+pozwoli używać jej wszystkim graczom (zobacz [Kto może jej używać](#user-content-kto-może-jej-używać)).
 
 <p><img src="src/main/resources/assets/random-teleport/icon.png" width="160" alt="Ikona Random Teleport"></p>
 
-![Zaraz po /rtp: nowe miejsce na powierzchni i współrzędne na czacie](screenshots/rtp.png)
+![Zaraz po /rtp: nowe miejsce na powierzchni i współrzędne na czacie](screenshots/rtp-pl.png)
 
 Sprawdzony na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na serwerze, listopad
 2026.
