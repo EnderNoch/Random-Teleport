@@ -10,6 +10,8 @@ lets every player use it (see [Who can use it](#who-can-use-it)).
 
 <p><img src="src/main/resources/assets/random-teleport/icon.png" width="160" alt="Random Teleport icon"></p>
 
+![Right after /rtp: a new spot on the surface and the coordinates in the chat](screenshots/rtp.png)
+
 Tested on a MacBook Air M5 with Minecraft 26.3 and Fabric Loader 0.19.5 on a server, November
 2026.
 
@@ -85,6 +87,8 @@ F3 + F4 wymaga uprawnień operatora (albo włączonych kodów w grze jednoosobow
 pozwoli używać jej wszystkim graczom (zobacz [Kto może jej używać](#kto-może-jej-używać)).
 
 <p><img src="src/main/resources/assets/random-teleport/icon.png" width="160" alt="Ikona Random Teleport"></p>
+
+![Zaraz po /rtp: nowe miejsce na powierzchni i współrzędne na czacie](screenshots/rtp.png)
 
 Sprawdzony na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na serwerze, listopad
 2026.
