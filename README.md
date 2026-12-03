@@ -79,43 +79,73 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 ## Po polsku
 
 Mały mod Fabric do Minecrafta 26.3, który dodaje jedną komendę, `/rtp`. Gracz, który ją wpisze,
-zostaje przeniesiony w losowe miejsce na powierzchni, od 500 do 5000 bloków od spawnu świata —
-żeby zacząć gdzieś od nowa albo uciec z zatłoczonej okolicy. Tak jak `/tp` i przełącznik trybu
-gry F3 + F4 wymaga uprawnień operatora — albo włączonych kodów w grze jednoosobowej — chyba że
-serwer pozwoli używać jej wszystkim graczom.
+zostaje przeniesiony w losowe miejsce na powierzchni, od 500 do 5000 bloków od spawnu świata, żeby
+zacząć gdzieś od nowa albo uciec z zatłoczonej okolicy. Tak jak `/tp` i przełącznik trybu gry
+F3 + F4 wymaga uprawnień operatora (albo włączonych kodów w grze jednoosobowej), chyba że serwer
+pozwoli używać jej wszystkim graczom (zobacz [Kto może jej używać](#kto-może-jej-używać)).
 
-Instalacja: profil albo serwer Minecraft 26.3 z [Fabric Loaderem](https://fabricmc.net/use/)
-(w Modrinth App albo Prism Launcherze wystarczy wybrać Fabric przy tworzeniu profilu), potem plik
-`.jar` z [Releases](https://github.com/EnderNoch/Random-Teleport/releases) do folderu `mods` —
-profilu przy grze jednoosobowej i świecie LAN, serwera przy serwerze. Potem w grze `/rtp`.
+<p><img src="src/main/resources/assets/random-teleport/icon.png" width="160" alt="Ikona Random Teleport"></p>
 
-Kto może jej używać: domyślnie `/rtp` jest kodem jak `/tp` i F3 + F4 — mogą jej używać
-operatorzy, a w grze jednoosobowej działa przy włączonych kodach (**Zezwól na kody** przy
-tworzeniu świata albo **Otwórz w sieci LAN → Zezwól na kody**). Gracze bez tych uprawnień w ogóle
-jej nie widzą. Serwer ustawia to raz dla wszystkich linią w `server.properties`. Dopóki jej nie ma,
-każdy operator po wejściu dostaje na czacie wiadomość, że `/rtp` nie jest ustawione, z dwiema
-komendami do kliknięcia: `/rtp allplayers true` (każdy gracz, reszta komend dalej zablokowana)
-albo `/rtp allplayers false` (tylko operatorzy, wiadomość znika). Komenda dopisuje
-`rtp-all-players=true` (albo `false`) do `server.properties` i działa od razu, bez restartu;
-linię można też dopisać ręcznie. Samo `/rtp allplayers` pokazuje obecne ustawienie. Zmieniać mogą
-operatorzy z poziomem 3 (kick i ban). Wiadomości są po polsku albo po angielsku, zależnie od języka
-gry gracza.
-
-Sprawdzone na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na serwerze, listopad
+Sprawdzony na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na serwerze, listopad
 2026.
 
-- **Miejsce jest sprawdzane przed lądowaniem.** Mod pomija wodę, lawę, ogień, magmę, kaktusy,
-  krzaki jagód, sypki śnieg i wszystko, w czym można utknąć. Próbuje do 16 losowych miejsc,
-  a jeśli żadne nie jest bezpieczne, mówi o tym — wystarczy wpisać `/rtp` jeszcze raz.
-- **Nie wychodzi poza granicę świata** — przy małej granicy miejsce jest przesuwane do środka.
-- **Tylko Overworld i End.** W Netherze nie ma otwartego nieba, więc `/rtp` odmawia
-  z komunikatem. W Endzie lądujesz na wyspie, nigdy w pustce.
-- **Tylko po stronie serwera** — gracze nie potrzebują moda, żeby używać `/rtp` na serwerze,
-  który go ma; w grze jednoosobowej gra uruchamia własny serwer, więc tam mod idzie do `mods`
-  profilu.
-- **Fabric API nie jest potrzebne** — wystarczy sam Fabric Loader.
-- **Może chwilę potrwać** — miejsce jest zwykle w części świata, w której nikt nie był, i gra musi
-  ją najpierw wygenerować, jak przy lataniu w nowe tereny.
+### Instalacja
 
-Licencja MIT. To nie jest oficjalny produkt Minecraft; nie jest zatwierdzony przez Mojang ani
-Microsoft ani z nimi powiązany.
+1. Przygotuj profil albo serwer Minecraft 26.3 z [Fabric Loaderem](https://fabricmc.net/use/): w
+   Modrinth App albo Prism Launcherze wystarczy wybrać Fabric przy tworzeniu profilu.
+2. Pobierz plik `.jar` z [Releases](https://github.com/EnderNoch/Random-Teleport/releases) i wrzuć
+   go do folderu `mods`: profilu przy grze jednoosobowej i światach LAN, serwera przy serwerze.
+3. Uruchom grę albo serwer i wpisz `/rtp`.
+
+### Kto może jej używać
+
+Domyślnie `/rtp` jest kodem, tak jak `/tp` i przełącznik trybu gry F3 + F4: mogą jej używać
+operatorzy, a w grze jednoosobowej działa przy włączonych kodach (**Zezwalaj na polecenia** przy
+tworzeniu świata albo **Otwórz w sieci LAN → Zezwalaj na polecenia**). Gracze bez tych uprawnień
+w ogóle jej nie widzą.
+
+Serwer ustawia to raz dla wszystkich, linią w `server.properties`. Dopóki tej linii nie ma, każdy
+operator po wejściu dostaje na czacie wiadomość, że `/rtp` nie jest jeszcze ustawione, z dwiema
+komendami do kliknięcia:
+
+- `/rtp allplayers true`: każdy gracz może używać `/rtp`, jak na serwerach survival; pozostałe
+  komendy zostają zablokowane jak wcześniej.
+- `/rtp allplayers false`: tylko operatorzy, a wiadomość przestaje się pokazywać.
+
+Komenda wpisuje `rtp-all-players=true` (albo `false`) do `server.properties` i działa od razu, bez
+restartu; linię można też dopisać ręcznie. Samo `/rtp allplayers` pokazuje obecne ustawienie.
+Zmieniać je mogą tylko operatorzy, którzy mogą wyrzucać i banować (poziom 3).
+
+### Dobrze wiedzieć
+
+- **Miejsce jest sprawdzane, zanim wylądujesz.** Mod patrzy na najwyższy blok i pomija wodę, lawę,
+  ogień, magmę, kaktusy, krzaki jagód, sypki śnieg i wszystko, w czym można utknąć. Próbuje do 16
+  losowych miejsc i mówi, jeśli żadne nie było bezpieczne, więc wystarczy wpisać `/rtp` jeszcze raz.
+- **Zostaje w granicy świata.** W świecie z małą granicą miejsce jest przesuwane od krawędzi do
+  środka.
+- **Tylko Overworld i End.** W Netherze nie ma otwartego nieba, na którym można wylądować, więc
+  `/rtp` odmawia z komunikatem. W Endzie lądujesz na wyspie, nigdy w pustce.
+- **Tylko na serwerze.** Gracze nie potrzebują moda w swojej grze, żeby używać `/rtp` na serwerze,
+  który go ma; w grze jednoosobowej gra uruchamia własny serwer, więc tam mod idzie do folderu
+  `mods` profilu. Jego wiadomości są po angielsku albo po polsku, zależnie od języka ustawionego w
+  grze każdego gracza.
+- **Fabric API nie jest potrzebne.** Mod używa tylko Fabric Loadera.
+- **Może to chwilę potrwać.** Miejsce jest zwykle w części świata, w której nikt jeszcze nie był, i
+  gra musi ją najpierw wygenerować, jak przy lataniu w nowe tereny.
+
+### Budowanie
+
+Gradle i Fabric Loom potrzebują JDK 25:
+
+```
+./gradlew build
+```
+
+Mod ląduje w `build/libs/`.
+
+### Licencja
+
+MIT, zobacz [LICENSE](LICENSE).
+
+To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani Microsoft ani z
+nimi powiązany.
