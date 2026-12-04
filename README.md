@@ -45,9 +45,12 @@ the current setting. Only operators who can kick and ban (level 3) can change it
 ## Good to know
 
 - **The spot is checked before you land.** The mod looks at the top block and skips water, lava,
-  fire, magma, cactus, berry bushes, powder snow and anything you would get stuck in. It tries
-  up to 16 random spots and tells you if none of them was safe, so you can just type `/rtp`
-  again.
+  fire, magma, cactus, berry bushes, powder snow and anything you would get stuck in. It keeps
+  drawing new spots until one is safe and never gives up, like the `/rtp` of big servers: one
+  `/rtp` always lands you somewhere. Oceans and rivers are skipped by their biome straight from
+  the world generator, without loading them; if the search takes a moment, the chat says
+  *Looking for a safe spot...*, and it goes on a few spots per tick, so the server does not
+  freeze.
 - **It stays inside the world border.** On a world with a small border the spot is pulled in
   from the edge.
 - **Overworld and the End only.** In the Nether there is no open sky to land on, so `/rtp`
@@ -125,8 +128,11 @@ Zmieniać je mogą tylko operatorzy, którzy mogą wyrzucać i banować (poziom 
 ### Dobrze wiedzieć
 
 - **Miejsce jest sprawdzane, zanim wylądujesz.** Mod patrzy na najwyższy blok i pomija wodę, lawę,
-  ogień, magmę, kaktusy, krzaki jagód, sypki śnieg i wszystko, w czym można utknąć. Próbuje do 16
-  losowych miejsc i mówi, jeśli żadne nie było bezpieczne, więc wystarczy wpisać `/rtp` jeszcze raz.
+  ogień, magmę, kaktusy, krzaki jagód, sypki śnieg i wszystko, w czym można utknąć. Losuje kolejne
+  miejsca, aż trafi na bezpieczne, i nigdy się nie poddaje, jak `/rtp` na dużych serwerach: jedno
+  `/rtp` zawsze gdzieś przenosi. Oceany i rzeki odrzuca po biomie prosto z generatora świata, bez
+  wczytywania ich; jeśli szukanie chwilę trwa, na czacie pojawia się *Szukam bezpiecznego
+  miejsca...*, a mod sprawdza kilka miejsc na tick, więc serwer się nie zacina.
 - **Zostaje w granicy świata.** W świecie z małą granicą miejsce jest przesuwane od krawędzi do
   środka.
 - **Tylko Overworld i End.** W Netherze nie ma otwartego nieba, na którym można wylądować, więc

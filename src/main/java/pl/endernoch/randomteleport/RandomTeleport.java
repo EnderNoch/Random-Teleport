@@ -3,22 +3,30 @@ package pl.endernoch.randomteleport;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -28,8 +36,6 @@ public final class RandomTeleport {
 	private static final int MIN_DISTANCE = 500;
 	/** ...and at most this many, but never past the world border. */
 	private static final int MAX_DISTANCE = 5000;
-	/** How many random spots to try before giving up (each one may generate a chunk). */
-	private static final int ATTEMPTS = 16;
 	/** Keep this far inside the world border. */
 	private static final int BORDER_MARGIN = 16;
 
@@ -135,36 +141,97 @@ public final class RandomTeleport {
 			centerZ = border.getCenterZ();
 		}
 
-		RandomSource random = RandomSource.createThreadLocalInstance();
-		for (int i = 0; i < ATTEMPTS; i++) {
-			double angle = random.nextDouble() * Math.PI * 2;
-			double distance = Mth.nextDouble(random, MIN_DISTANCE, MAX_DISTANCE);
-			int x = Mth.floor(centerX + Math.cos(angle) * distance);
-			int z = Mth.floor(centerZ + Math.sin(angle) * distance);
-			// A small border: pull the spot inside instead of skipping it.
-			if (!border.isWithinBounds(x, z, BORDER_MARGIN)) {
-				double half = Math.max(0, border.getSize() / 2 - BORDER_MARGIN);
-				x = Mth.floor(Mth.clamp(x, border.getCenterX() - half, border.getCenterX() + half));
-				z = Mth.floor(Mth.clamp(z, border.getCenterZ() - half, border.getCenterZ() + half));
-			}
+		Search search = new Search(source, player, level, centerX, centerZ);
+		SEARCHES.put(player.getUUID(), search); // a new /rtp replaces a search still running
+		search.step();
+		return 1;
+	}
 
-			BlockPos feet = safeSpot(level, x, z);
-			if (feet != null) {
-				player.teleportTo(level, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, Set.of(),
-					player.getYRot(), player.getXRot(), true);
-				player.resetFallDistance();
-				int fx = feet.getX();
-				int fy = feet.getY();
-				int fz = feet.getZ();
-				source.sendSuccess(() -> text(source, "Teleported to " + fx + ", " + fy + ", " + fz,
-					"Przeniesiono na " + fx + ", " + fy + ", " + fz), false);
-				return 1;
-			}
+	/** The searches still running, one per player. */
+	private static final Map<UUID, Search> SEARCHES = new HashMap<>();
+
+	/**
+	 * Draws random spots until one is safe, like the /rtp of big servers: never gives up. A few spots are
+	 * checked per server tick, so a long search (a world with a lot of sea) does not freeze the server.
+	 * Oceans and rivers are skipped by their biome straight from the world generator, without loading
+	 * anything; only spots on land have their chunk loaded (and generated if new) to look at the ground.
+	 */
+	private static final class Search {
+		/** Spots whose biome is looked at per tick (cheap). */
+		private static final int SPOTS_PER_TICK = 400;
+		/** Spots whose chunk is loaded per tick (the slow part). */
+		private static final int CHUNKS_PER_TICK = 2;
+
+		private final CommandSourceStack source;
+		private final ServerPlayer player;
+		private final ServerLevel level;
+		private final double centerX;
+		private final double centerZ;
+		private final RandomSource random = RandomSource.createThreadLocalInstance();
+		private final BiomeResolver biomes;
+		private final int quartY;
+		private boolean told;
+
+		Search(CommandSourceStack source, ServerPlayer player, ServerLevel level, double centerX, double centerZ) {
+			this.source = source;
+			this.player = player;
+			this.level = level;
+			this.centerX = centerX;
+			this.centerZ = centerZ;
+			var chunkSource = level.getChunkSource();
+			this.biomes = chunkSource.getGenerator().getBiomeSource().createCachingResolver(chunkSource.randomState());
+			this.quartY = QuartPos.fromBlock(level.getSeaLevel());
 		}
 
-		source.sendFailure(text(source, "No safe spot found, try /rtp again",
-			"Nie znaleziono bezpiecznego miejsca, spróbuj /rtp jeszcze raz"));
-		return 0;
+		void step() {
+			// Stopped: the player left, changed dimension or typed /rtp again.
+			if (SEARCHES.get(player.getUUID()) != this || player.isRemoved() || player.level() != level) {
+				SEARCHES.remove(player.getUUID(), this);
+				return;
+			}
+			WorldBorder border = level.getWorldBorder();
+			int chunks = 0;
+			for (int i = 0; i < SPOTS_PER_TICK && chunks < CHUNKS_PER_TICK; i++) {
+				double angle = random.nextDouble() * Math.PI * 2;
+				double distance = Mth.nextDouble(random, MIN_DISTANCE, MAX_DISTANCE);
+				int x = Mth.floor(centerX + Math.cos(angle) * distance);
+				int z = Mth.floor(centerZ + Math.sin(angle) * distance);
+				// A small border: pull the spot inside instead of skipping it.
+				if (!border.isWithinBounds(x, z, BORDER_MARGIN)) {
+					double half = Math.max(0, border.getSize() / 2 - BORDER_MARGIN);
+					x = Mth.floor(Mth.clamp(x, border.getCenterX() - half, border.getCenterX() + half));
+					z = Mth.floor(Mth.clamp(z, border.getCenterZ() - half, border.getCenterZ() + half));
+				}
+				if (isWater(biomes.getNoiseBiome(QuartPos.fromBlock(x), quartY, QuartPos.fromBlock(z)))) {
+					continue;
+				}
+				chunks++;
+				BlockPos feet = safeSpot(level, x, z);
+				if (feet != null) {
+					SEARCHES.remove(player.getUUID(), this);
+					player.teleportTo(level, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, Set.of(),
+						player.getYRot(), player.getXRot(), true);
+					player.resetFallDistance();
+					int fx = feet.getX();
+					int fy = feet.getY();
+					int fz = feet.getZ();
+					source.sendSuccess(() -> text(source, "Teleported to " + fx + ", " + fy + ", " + fz,
+						"Przeniesiono na " + fx + ", " + fy + ", " + fz), false);
+					return;
+				}
+			}
+			if (!told) {
+				told = true;
+				player.sendSystemMessage(text(player, "Looking for a safe spot...", "Szukam bezpiecznego miejsca..."));
+			}
+			// Again on the next tick.
+			var server = level.getServer();
+			server.schedule(new TickTask(server.getTickCount(), this::step));
+		}
+	}
+
+	private static boolean isWater(net.minecraft.core.Holder<Biome> biome) {
+		return biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_DEEP_OCEAN) || biome.is(BiomeTags.IS_RIVER);
 	}
 
 	/** Where the player's feet go at x, z, or null if the top there is water, lava or something harmful (same block tags vanilla teleports use). */
