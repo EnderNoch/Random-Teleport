@@ -19,7 +19,7 @@ Tested on a MacBook Air M5 with Minecraft 26.3 and Fabric Loader 0.19.5 on a ser
 
 1. Have a Minecraft 26.3 profile or server with [Fabric Loader](https://fabricmc.net/use/) — in
    the Modrinth App or Prism Launcher, just pick Fabric when creating the profile.
-2. Download the `.jar` from [Releases](https://github.com/EnderNoch/Random-Teleport/releases)
+2. Download the `.jar` from [Releases](https://github.com/EnderNoch/Random-Teleport-Command/releases)
    and put it in the `mods` folder: the profile's for single player and LAN worlds, the
    server's for a server.
 3. Start the game or the server and type `/rtp`.
@@ -102,7 +102,7 @@ Sprawdzony na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na ser
 
 1. Przygotuj profil albo serwer Minecraft 26.3 z [Fabric Loaderem](https://fabricmc.net/use/): w
    Modrinth App albo Prism Launcherze wystarczy wybrać Fabric przy tworzeniu profilu.
-2. Pobierz plik `.jar` z [Releases](https://github.com/EnderNoch/Random-Teleport/releases) i wrzuć
+2. Pobierz plik `.jar` z [Releases](https://github.com/EnderNoch/Random-Teleport-Command/releases) i wrzuć
    go do folderu `mods`: profilu przy grze jednoosobowej i światach LAN, serwera przy serwerze.
 3. Uruchom grę albo serwer i wpisz `/rtp`.
 

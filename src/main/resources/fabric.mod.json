@@ -19,8 +19,8 @@
 	},
 	"icon": "assets/random-teleport/icon.png",
 	"contact": {
-		"homepage": "https://github.com/EnderNoch/Random-Teleport",
-		"sources": "https://github.com/EnderNoch/Random-Teleport",
-		"issues": "https://github.com/EnderNoch/Random-Teleport/issues"
+		"homepage": "https://github.com/EnderNoch/Random-Teleport-Command",
+		"sources": "https://github.com/EnderNoch/Random-Teleport-Command",
+		"issues": "https://github.com/EnderNoch/Random-Teleport-Command/issues"
 	}
 }
